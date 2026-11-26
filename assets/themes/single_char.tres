@@ -1,0 +1,10 @@
+[gd_resource type="Theme" format=3 uid="uid://dhxbs332yf7fw"]
+
+[ext_resource type="FontFile" uid="uid://djkagj3noftu6" path="res://assets/fonts/alagard.ttf" id="1_dmaye"]
+
+[resource]
+default_font = ExtResource("1_dmaye")
+default_font_size = 20
+Label/colors/font_color = Color(0.21478271, 0.21478271, 0.3984375, 1)
+Label/colors/font_shadow_color = Color(0.1882353, 0.24313726, 0.5647059, 0.20392157)
+Label/constants/shadow_outline_size = 0
