@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://gq4wg16qwdvb"]
+
+[ext_resource type="Texture2D" uid="uid://bf21gknmb57qy" path="res://assets/UI/UI_Metal.png" id="1_iwp4v"]
+[ext_resource type="Theme" uid="uid://dhxbs332yf7fw" path="res://assets/themes/single_char.tres" id="2_ynifj"]
+[ext_resource type="Script" uid="uid://d228dnal0yb7v" path="res://ui/lose_button.gd" id="3_iwp4v"]
+[ext_resource type="Script" uid="uid://51rvnuv6hwmi" path="res://ui/add_to_leaderboard.gd" id="4_ynifj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icwyg"]
+atlas = ExtResource("1_iwp4v")
+region = Rect2(224, 32, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u47im"]
+atlas = ExtResource("1_iwp4v")
+region = Rect2(672, 161, 64, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dmaye"]
+atlas = ExtResource("1_iwp4v")
+region = Rect2(736, 289, 32, 31)
+
+[node name="LoserScreen" type="Control" unique_id=392109619]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1039337094]
+texture_filter = 1
+custom_maximum_size = Vector2(512, 288)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_icwyg")
+patch_margin_left = 48
+patch_margin_top = 16
+patch_margin_right = 20
+patch_margin_bottom = 12
+
+[node name="Button" type="Button" parent="." unique_id=2102370542]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -72.0
+offset_top = -31.5
+offset_bottom = 7.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+theme = ExtResource("2_ynifj")
+icon = SubResource("AtlasTexture_u47im")
+flat = true
+autowrap_mode = 2
+autowrap_trim_flags = 0
+script = ExtResource("3_iwp4v")
+
+[node name="Label" type="Label" parent="." unique_id=1786856144]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -163.5
+offset_top = -99.5
+offset_right = 163.5
+offset_bottom = -76.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_ynifj")
+theme_override_font_sizes/font_size = 28
+text = "DU HAST VERLOREN!!!!!!!"
+
+[node name="Label2" type="Label" parent="." unique_id=959178578]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = -10.833328
+offset_right = 23.0
+offset_bottom = 8.166672
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_ynifj")
+theme_override_font_sizes/font_size = 18
+text = "Main Menu"
+
+[node name="Node2D" type="Node2D" parent="." unique_id=2108061777]
+position = Vector2(-3, -10)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=1533519394]
+texture_filter = 1
+position = Vector2(258, 219.99998)
+scale = Vector2(1.35, 1.35)
+texture = SubResource("AtlasTexture_u47im")
+
+[node name="LineEdit" type="LineEdit" parent="Node2D" unique_id=382799098]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 224.75
+offset_top = 198.5
+offset_right = 293.25
+offset_bottom = 229.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_ynifj")
+theme_override_colors/font_color = Color(0.21568628, 0.21568628, 0.4, 1)
+placeholder_text = "NAME"
+alignment = 1
+flat = true
+select_all_on_focus = true
+caret_blink = true
+
+[node name="Button2" type="Button" parent="." unique_id=28579252 node_paths=PackedStringArray("line_edit")]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = 84.5
+offset_right = 20.0
+offset_bottom = 123.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_ynifj")
+icon = SubResource("AtlasTexture_dmaye")
+flat = true
+autowrap_mode = 2
+autowrap_trim_flags = 0
+script = ExtResource("4_ynifj")
+line_edit = NodePath("../Node2D/LineEdit")
+
+[node name="Label3" type="Label" parent="." unique_id=515079893]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.5
+offset_top = 90.16667
+offset_right = 46.5
+offset_bottom = 109.16669
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_ynifj")
+theme_override_font_sizes/font_size = 18
+text = "+"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="pressed" from="Button2" to="Button2" method="_on_pressed"]

@@ -2,17 +2,357 @@
 
 [ext_resource type="Script" uid="uid://kmoxf4unvnoh" path="res://minigame/level.gd" id="1_2cxei"]
 [ext_resource type="Theme" uid="uid://dhxbs332yf7fw" path="res://assets/themes/single_char.tres" id="2_k2fqt"]
+[ext_resource type="Script" uid="uid://laf3c5pqtcbe" path="res://minigame/timer_label.gd" id="3_cow6o"]
 [ext_resource type="Texture2D" uid="uid://bf21gknmb57qy" path="res://assets/UI/UI_Metal.png" id="3_pbfvq"]
+[ext_resource type="Script" uid="uid://pykv3aleqrfw" path="res://minigame/countdown.gd" id="3_wpald"]
+[ext_resource type="Script" uid="uid://ddvbfasokwboe" path="res://minigame/announcement_label.gd" id="4_u4ut4"]
+[ext_resource type="Script" uid="uid://4cd1fvrvbnys" path="res://minigame/tries.gd" id="6_6jpp7"]
+[ext_resource type="Shader" uid="uid://cdh5pjntaoc7j" path="res://minigame/explosion.gdshader" id="6_7ifvd"]
+[ext_resource type="VideoStream" uid="uid://c4r3kon6most0" path="res://assets/videos/explosion2.ogv" id="7_g4jd1"]
+[ext_resource type="Script" uid="uid://mn6itncevh7k" path="res://minigame/video_stream_player.gd" id="8_g4jd1"]
+[ext_resource type="VideoStream" uid="uid://dv76t8weffr8k" path="res://assets/videos/win.ogv" id="9_l1jtr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hunv0"]
 atlas = ExtResource("3_pbfvq")
 region = Rect2(224, 32, 96, 96)
 
-[node name="Level" type="Node2D" unique_id=533370229 node_paths=PackedStringArray("hbox")]
+[sub_resource type="Animation" id="Animation_kdsc4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Announcement:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/Minigame:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(800, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Control/Minigame/HBoxContainer2/HBoxContainer:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Camera2D:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Camera2D:zoom")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_7ifvd"]
+resource_name = "fail"
+length = 2.0
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Minigame/HBoxContainer2/HBoxContainer:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.6),
+"transitions": PackedFloat32Array(0.46651652, 0.70710677, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.6),
+"transitions": PackedFloat32Array(1, 0.55, 1),
+"update": 0,
+"values": [0.0, 0.2617993877991494, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Camera2D:zoom")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.6),
+"transitions": PackedFloat32Array(1, 0.55, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.3, 1.3), Vector2(1, 1)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Fail")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"show"
+}, {
+"args": [],
+"method": &"hide"
+}]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Fail")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"play"
+}, {
+"args": [],
+"method": &"stop"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [false],
+"method": &"set_process"
+}, {
+"args": [true],
+"method": &"set_process"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_u4ut4"]
+resource_name = "start"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Announcement:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(2, 3.5),
+"transitions": PackedFloat32Array(0.61557215, 1.4640864),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-1000, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/Minigame:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(3.5, 5),
+"transitions": PackedFloat32Array(0.6372803, 1.681793),
+"update": 0,
+"values": [Vector2(800, 0), Vector2(0, 0)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Control/Minigame/TimerLabel")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [true],
+"method": &"set_process"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [true],
+"method": &"set_process"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_g4jd1"]
+resource_name = "win"
+length = 5.0
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Minigame/HBoxContainer2/HBoxContainer:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.6),
+"transitions": PackedFloat32Array(0.46651652, 0.70710677, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.2775964, 0.62718415, 0.19575107, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.6),
+"transitions": PackedFloat32Array(1, 0.55, 1),
+"update": 0,
+"values": [0.0, 0.2617993877991494, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Camera2D:zoom")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.6),
+"transitions": PackedFloat32Array(1, 0.55, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.3, 1.3), Vector2(1, 1)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [false],
+"method": &"set_process"
+}, {
+"args": [true],
+"method": &"set_process"
+}]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Win")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Win")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"show"
+}, {
+"args": [],
+"method": &"hide"
+}]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"next_level"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kdsc4"]
+_data = {
+&"RESET": SubResource("Animation_kdsc4"),
+&"fail": SubResource("Animation_7ifvd"),
+&"start": SubResource("Animation_u4ut4"),
+&"win": SubResource("Animation_g4jd1")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7ifvd"]
+shader = ExtResource("6_7ifvd")
+shader_parameter/transparent_color = Color(0.19999993, 1, 0, 1)
+shader_parameter/pickup_range = 0.50000002375
+shader_parameter/fade_amount = 0.5
+
+[node name="Level" type="Node2D" unique_id=533370229 node_paths=PackedStringArray("hbox", "animation", "announcement_label", "countdown", "offset_range_label", "timer_label")]
 script = ExtResource("1_2cxei")
-hbox = NodePath("Control/HBoxContainer")
-difficulty = 2
-offset_overwrite = 2
+hbox = NodePath("Control/Minigame/HBoxContainer2/HBoxContainer")
+animation = NodePath("AnimationPlayer")
+announcement_label = NodePath("Control/Announcement/RichTextLabel")
+countdown = NodePath("Control/Countdown")
+offset_range_label = NodePath("Control/Minigame/OffsetRange")
+timer_label = NodePath("Control/Minigame/TimerLabel")
+difficulty = 1
 
 [node name="Control" type="Control" parent="." unique_id=764733020]
 custom_minimum_size = Vector2(512, 288)
@@ -40,29 +380,82 @@ patch_margin_top = 16
 patch_margin_right = 20
 patch_margin_bottom = 12
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=954217818]
+[node name="Countdown" type="Control" parent="Control" unique_id=504911294 node_paths=PackedStringArray("timer", "timer_label")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_wpald")
+timer = NodePath("Timer")
+timer_label = NodePath("RichTextLabel")
+
+[node name="Timer" type="Timer" parent="Control/Countdown" unique_id=1098475750]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/Countdown" unique_id=138017021]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
+offset_left = -179.0
 offset_top = -20.0
-offset_right = 20.0
+offset_right = 179.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 0
+theme = ExtResource("2_k2fqt")
+theme_override_colors/default_color = Color(0.21568628, 0.21568628, 0.4, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="OffsetRange" type="Label" parent="Control" unique_id=786859237]
+[node name="Announcement" type="Control" parent="Control" unique_id=141489803]
 layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -0.00012207031
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/Announcement" unique_id=404646698]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -206.5
+offset_top = -12.0
+offset_right = 206.5
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_k2fqt")
+theme_override_colors/default_color = Color(0.21568628, 0.21568628, 0.4, 1)
+bbcode_enabled = true
+text = "
+"
+scroll_active = false
+horizontal_alignment = 1
+script = ExtResource("4_u4ut4")
+
+[node name="Minigame" type="Node2D" parent="Control" unique_id=1183773690]
+position = Vector2(800, 0)
+
+[node name="Label" type="Label" parent="Control/Minigame" unique_id=990823540]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="OffsetRange" type="Label" parent="Control/Minigame" unique_id=786859237]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -20.0
+offset_left = 236.0
 offset_top = 30.0
-offset_right = 20.0
+offset_right = 276.0
 offset_bottom = 53.0
 grow_horizontal = 2
 offset_transform_position = Vector2(0, 20)
@@ -70,3 +463,104 @@ offset_transform_visual_only = false
 theme = ExtResource("2_k2fqt")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="OffsetLabel" type="Label" parent="Control/Minigame" unique_id=1631463889]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 16.5
+offset_top = 30.0
+offset_right = 215.5
+offset_bottom = 53.0
+grow_horizontal = 2
+offset_transform_position = Vector2(0, 20)
+offset_transform_visual_only = false
+theme = ExtResource("2_k2fqt")
+theme_override_font_sizes/font_size = 16
+text = "Ungefaehre Verschiebung:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="Control/Minigame" unique_id=961566454]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 448.0
+offset_top = 16.0
+offset_right = 488.0
+offset_bottom = 39.0
+grow_horizontal = 0
+theme = ExtResource("2_k2fqt")
+script = ExtResource("3_cow6o")
+
+[node name="tries" type="Label" parent="Control/Minigame" unique_id=1738849536 node_paths=PackedStringArray("context")]
+offset_left = 364.0
+offset_top = 242.0
+offset_right = 404.0
+offset_bottom = 265.0
+theme = ExtResource("2_k2fqt")
+script = ExtResource("6_6jpp7")
+context = NodePath("../../..")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Control/Minigame" unique_id=1119081780]
+custom_minimum_size = Vector2(200, 80)
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 16.0
+offset_top = 104.0
+offset_right = 221.0
+offset_bottom = 184.0
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/Minigame/HBoxContainer2" unique_id=1165747892]
+layout_mode = 2
+theme_override_constants/separation = 37
+
+[node name="Label2" type="Label" parent="Control/Minigame/HBoxContainer2/VBoxContainer" unique_id=243177956]
+layout_mode = 2
+theme = ExtResource("2_k2fqt")
+text = "Verschiebung"
+
+[node name="Label" type="Label" parent="Control/Minigame/HBoxContainer2/VBoxContainer" unique_id=1410653917]
+layout_mode = 2
+theme = ExtResource("2_k2fqt")
+text = "Alphabet-Position"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/Minigame/HBoxContainer2" unique_id=954217818]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 17)
+theme_override_constants/separation = 0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=403217758]
+libraries/ = SubResource("AnimationLibrary_kdsc4")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2071753050]
+position = Vector2(256, 144)
+ignore_rotation = false
+
+[node name="Fail" type="VideoStreamPlayer" parent="." unique_id=814708366]
+visible = false
+material = SubResource("ShaderMaterial_7ifvd")
+offset_left = 4.0
+offset_top = 1.0
+offset_right = 3844.0
+offset_bottom = 2161.0
+scale = Vector2(0.26, 0.26)
+stream = ExtResource("7_g4jd1")
+speed_scale = 1.5
+script = ExtResource("8_g4jd1")
+
+[node name="Win" type="VideoStreamPlayer" parent="." unique_id=888148975]
+visible = false
+material = SubResource("ShaderMaterial_7ifvd")
+offset_left = 7.0
+offset_top = 3.0
+offset_right = 647.0
+offset_bottom = 363.0
+scale = Vector2(0.78, 0.78)
+stream = ExtResource("9_l1jtr")
+
+[connection signal="timeout" from="Control/Countdown/Timer" to="Control/Countdown" method="_on_timer_timeout"]
+[connection signal="finished" from="Fail" to="Fail" method="_on_finished"]

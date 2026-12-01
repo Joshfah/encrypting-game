@@ -1,6 +1,7 @@
 class_name CharLabel extends Control
 
 @onready var select_animation : AnimationPlayer = $SelectAnimation
+@onready var ascii_label: Label = $AsciiPosition
 @onready var label : Label = $Label
 @onready var select : Node2D = $Node2D
 @onready var offset_label : Label = $Offset
@@ -42,6 +43,7 @@ func _update_char() -> void:
 		offset_label.text = str(char_offset - initial_offset)
 	
 	label.text = char(shifted_index + 65)
+	ascii_label.text = str(shifted_index)
 
 func _process(delta: float) -> void:
 	select_animation.play("blink")
@@ -60,6 +62,9 @@ func _handle_input() -> void:
 			char_offset += 5
 		else:
 			char_offset += 1
+
+func get_current_letter() -> String:
+	return label.text
 
 func _on_button_button_down() -> void:
 	Signals.char_selected.emit(self)

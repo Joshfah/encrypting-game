@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://buo7c1bp5m50g"]
+
+[ext_resource type="Texture2D" uid="uid://bf21gknmb57qy" path="res://assets/UI/UI_Metal.png" id="1_143yq"]
+[ext_resource type="Script" uid="uid://cyowb83wlkand" path="res://ui/leaderboard.gd" id="1_wvlxr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvlxr"]
+atlas = ExtResource("1_143yq")
+region = Rect2(224, 32, 96, 96)
+
+[node name="Leaderboard" type="Control" unique_id=1085798040 node_paths=PackedStringArray("vbox") groups=["Persist"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wvlxr")
+vbox = NodePath("VBoxContainer")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=129387116]
+texture_filter = 1
+custom_maximum_size = Vector2(512, 288)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_wvlxr")
+patch_margin_left = 48
+patch_margin_top = 16
+patch_margin_right = 20
+patch_margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=123472033]
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -125.0
+offset_right = 20.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2

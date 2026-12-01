@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dt4icgqsvir7e"]
+
+[ext_resource type="Script" uid="uid://f80w6h3ic8u0" path="res://leaderboardentry.gd" id="1_fcpfm"]
+
+[node name="Leaderboardentry" type="RichTextLabel" unique_id=2101521741]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_fcpfm")

@@ -1,0 +1,14 @@
+Node2D
+Control
+Sprite2D
+LineEdit
+RichTextLabel
+VBoxContainer
+Label
+Button
+Timer
+VideoStreamPlayer
+Camera2D
+AnimationPlayer
+HBoxContainer
+BoxContainer
